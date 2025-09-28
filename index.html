@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MobileTracker Free Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <style>
+        body {
+            background: #f7f7f7;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background: #243245;
+            color: #fff;
+            min-width: 220px;
+            position: fixed;
+        }
+
+        .sidebar .nav-link {
+            color: #bfc9d3;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .sidebar .nav-link.active,
+        .sidebar .nav-link:hover {
+            background: #1d2736;
+            color: #fff;
+        }
+
+        .header-bar {
+            height: 56px;
+            background: #232a35;
+            color: #fff;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #e2e2e2;
+        }
+
+        .content-area {
+            margin-left: 220px;
+            margin-top: 56px;
+            padding: 32px;
+        }
+
+        .main-panel {
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            padding: 30px 25px;
+        }
+
+        .cookie-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #202020;
+            color: #fff;
+            font-size: 13px;
+            padding: 10px 20px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cookie-bar a {
+            text-decoration: underline;
+            color: #ffda47;
+        }
+
+        .cookie-bar button {
+            background: #ffda47;
+            border: none;
+            color: #202020;
+            padding: 2px 18px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column p-0">
+        <div class="p-3 mb-2">
+            <span style="font-weight:bold;font-size:20px;">MobileTracker</span> <span style="color:#38b6ff">free</span>
+        </div>
+        <nav class="nav flex-column">
+            <a class="nav-link" onclick="updateCommand('dashboard')">Dashboard</a>
+            <a class="nav-link" onclick="updateCommand('sms')">SMS</a>
+            <a class="nav-link" onclick="updateCommand('mms')">MMS</a>
+            <a class="nav-link" onclick="updateCommand('calls')">Calls</a>
+            <a class="nav-link" onclick="updateCommand('fetch_location')">Locations</a>
+            <a class="nav-link" onclick="updateCommand('camera')">Pictures </a>
+
+            <!-- //pictures -->
+            <a class="nav-link" onclick="updateCommand('apps')">Apps</a>
+            <a class="nav-link" onclick="updateCommand('calendar')">Calendar</a>
+            <a class="nav-link" onclick="updateCommand('contacts')">Contacts</a>
+            <a class="nav-link" onclick="updateCommand('siteweb')">Site Web</a>
+            <a class="nav-link" onclick="updateCommand('clipboard')">Clipboard</a>
+
+            <a class="nav-link" onclick="updateCommand('instant_messaging')">Instant Messaging</a>
+            <a class="nav-link" onclick="updateCommand('remote_control')">Remote Control</a>
+            <a class="nav-link" onclick="updateCommand('live_viewing')">Live Viewing</a>
+            <a class="nav-link" onclick="updateCommand('file_explorer')">File Explorer</a>
+        </nav>
+    </div>
+    <!-- Header Bar -->
+    <div class="header-bar w-100" style="margin-left:220px;position:fixed;top:0;z-index:10;">
+        <span class="mr-auto" style="font-size:18px;">Dashboard &nbsp; <span style="color:#bfc9d3;">&gt; Add
+                phone</span></span>
+        <span>
+            <i class="far fa-user" style="font-size:20px;"></i>
+            <i class="far fa-bell ml-4" style="font-size:20px;"></i>
+            <i class="far fa-trash-alt ml-4" style="font-size:20px;"></i>
+        </span>
+    </div>
+    <!-- Main Content -->
+    <div class="content-area">
+        <div class="main-panel">
+            <div class="mb-3 font-weight-bold" style="color:#0596d4;">
+                <i class="fa fa-plus-square mr-2"></i>ADD A PHONE TO YOUR ACCOUNT
+            </div>
+            <hr>
+            <p>Add a phone to your account, for that you just need to download and install the application on the phone
+                you want to follow.</p>
+            <p class="text-muted" style="font-size:14px;">
+                <span style="color:#222;"><i class="fa fa-info-circle"></i> Please read and follow all steps correctly
+                    before downloading and installing the application. If this is not done, the application may not work
+                    properly.</span>
+            </p>
+            <div class="d-flex mb-3">
+                <button class="btn btn-primary mr-2">HELP FOR INSTALLATION</button>
+                <button class="btn btn-success">DOWNLOAD APPLICATION</button>
+            </div>
+        </div>
+    </div>
+    <!-- Cookie Bar -->
+    <div class="cookie-bar">
+        <span>
+            By clicking OK or continuing your browsing on this site, you agree to the use of cookies. They allow us to
+            personalise content and ads and to analyse our traffic. We also share information about your use of our site
+            with our social media, advertising and analytics partners who may combine it with other information you've
+            provided to them or they've collected from your use of their services. <a href="#">See details</a>
+        </span>
+        <button>OK</button>
+    </div>
+    <!-- FontAwesome (for icons) -->
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Firebase Setup & Commands -->
+    <script>
+        // Your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyCntIircxvmQwAcbHAnlQ5sZFqzKxRkPAw",
+            authDomain: "projectmanagement-bafcc.firebaseapp.com",
+            databaseURL: "https://projectmanagement-bafcc-default-rtdb.firebaseio.com",
+            projectId: "projectmanagement-bafcc",
+            storageBucket: "projectmanagement-bafcc.firebasestorage.app",
+            messagingSenderId: "242337638469",
+            appId: "1:242337638469:web:09430ef581ab9ba212db2c",
+            measurementId: "G-382ZR0HPEE",
+        };
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        var database = firebase.database();
+
+        // Update command function for all menu options
+        function updateCommand(command) {
+            database.ref("/control").set({
+                command: command
+            })
+                .then(() => {
+                    alert("Firebase command updated to: " + command);
+                })
+                .catch((error) => {
+                    alert("Failed to update command: " + error.message);
+                });
+        }
+    </script>
+</body>
+
+</html>

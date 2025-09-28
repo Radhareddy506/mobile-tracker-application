@@ -1,0 +1,20 @@
+{
+  "name": "electron-firebase-app",
+  "version": "1.0.0",
+  "description": "Electron app with Firebase Realtime Database listener",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "Instructor",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^26.2.0"
+  },
+  "dependencies": {
+    "axios": "^1.12.2",
+    "basic-ftp": "^5.0.5",
+    "firebase": "^12.3.0",
+    "form-data": "^4.0.4"
+  }
+}
